@@ -4,8 +4,14 @@ import { useEffect, useState } from "react";
 export default function Home() {
   const [data, setData] = useState<any>(null);
 
+  const fastAPI_URL = process.env.NEXT_PUBLIC_FAST_API_URL;
+
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/") // FastAPI 주소
+    if (!fastAPI_URL) {
+      console.error("FAST_API_URL is not defined");
+      return;
+    }
+    fetch(fastAPI_URL) // FastAPI 주소
       .then((res) => res.json())
       .then((json) => setData(json))
       .catch((err) => console.error(err));
