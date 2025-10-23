@@ -1,18 +1,17 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import MonthlyChart from "@/components/charts/MonthlyChart";
 import CategoryPie from "@/components/charts/CategoryPie";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import FileUpload from "@/components/layout/FileUpload";
+import AnalyzeButton from "@/components/layout/AnalyzeButton";
+import InsightCard from "@/components/layout/InsightCard";
 
 export default function Dashboard() {
-  const [file, setFile] = useState<File | null>(null);
   const [data, setData] = useState<any>(null);
   const [insight, setInsight] = useState<string>("");
 
-  const handleUpload = async () => {
-    if (!file) return alert("CSV 파일을 선택하세요!");
+  const handleUpload = async (file: File) => {
     const formData = new FormData();
     formData.append("file", file);
 
@@ -39,30 +38,16 @@ export default function Dashboard() {
       <div className="max-w-5xl mx-auto space-y-6">
         <h1 className="text-3xl font-bold text-center">💰 SmartFinance Dashboard</h1>
 
-        {/* 파일 업로드 영역 */}
         <div className="flex items-center justify-center gap-4">
-          <input
-            type="file"
-            accept=".csv"
-            onChange={(e) => setFile(e.target.files?.[0] || null)}
-            className="border rounded-lg p-2 bg-white"
-          />  
-          <Button onClick={handleUpload}>업로드</Button>
-          <Button onClick={handleAnalyze} variant="outline">분석 시작</Button>
+          <FileUpload onUpload={handleUpload} />
+          <AnalyzeButton onAnalyze={handleAnalyze} />
         </div>
 
-        {/* 분석 결과 */}
         {data && (
           <>
             <MonthlyChart data={data.monthly} />
             <CategoryPie data={data.categories} />
-
-            <Card className="p-4 bg-blue-50 border border-blue-200">
-              <CardContent>
-                <h2 className="font-semibold text-lg mb-2">💡 AI 인사이트</h2>
-                <p>{insight}</p>
-              </CardContent>
-            </Card>
+            <InsightCard insight={insight} />
           </>
         )}
       </div>
