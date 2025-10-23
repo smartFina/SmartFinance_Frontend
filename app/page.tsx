@@ -11,11 +11,13 @@ export default function Dashboard() {
   const [data, setData] = useState<any>(null);
   const [insight, setInsight] = useState<string>("");
 
+  const NEXT_PULBIC_FAST_API_URL = process.env.NEXT_PUBLIC_FAST_API_URL;
+
   const handleUpload = async (file: File) => {
     const formData = new FormData();
     formData.append("file", file);
 
-    const res = await fetch("http://127.0.0.1:8000/api/upload", {
+    const res = await fetch(`${NEXT_PULBIC_FAST_API_URL}api/upload`, {
       method: "POST",
       body: formData,
     });
@@ -24,11 +26,11 @@ export default function Dashboard() {
   };
 
   const handleAnalyze = async () => {
-    const res = await fetch("http://127.0.0.1:8000/api/analyze");
+    const res = await fetch(`${NEXT_PULBIC_FAST_API_URL}api/analyze`);
     const json = await res.json();
     setData(json);
 
-    const insightRes = await fetch("http://127.0.0.1:8000/api/insights");
+    const insightRes = await fetch(`${NEXT_PULBIC_FAST_API_URL}api/insights`);
     const insightJson = await insightRes.json();
     setInsight(insightJson.insight || "AI 인사이트를 불러올 수 없습니다.");
   };
